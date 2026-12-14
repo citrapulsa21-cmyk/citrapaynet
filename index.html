@@ -2,9 +2,25 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CitraPayNet - Member & Admin</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0f172a;color:#fff}
-a{color:#7dd3fc}.card{background:#1e293b;border-radius:16px;padding:16px;margin:12px}.btn{background:#22c55e;border:0;color:#fff;padding:12px 16px;border-radius:12px;width:100%;font-weight:700;cursor:pointer}.btn2{background:#2563eb}.input{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;margin:6px 0}.row{display:flex;gap:8px}.small{font-size:12px;opacity:.8}.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}.lamp{width:18px;height:18px;border-radius:5px;background:#22c55e}.lamp.yellow{background:#eab308}.lamp.red{background:#ef4444}.bell{font-size:22px;cursor:pointer;position:relative}.badge{position:absolute;top:-6px;right:-6px;background:#ef4444;font-size:11px;padding:2px 6px;border-radius:99px}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#1e293b}.nav button{flex:1;padding:12px 4px;background:none;border:0;color:#fff;font-size:11px;cursor:pointer}.hidden{display:none}.pkg{flex:1;background:#334155;border-radius:12px;padding:10px;text-align:center}.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end}.modal>div{background:#1e293b;width:100%;border-radius:20px 20px 0 0;padding:16px;max-height:85vh;overflow:auto}
-table{width:100%;font-size:13px;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #334155;text-align:left}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#eef4ff;color:#0f172a}
+.card{background:#fff;border-radius:20px;padding:18px;margin:14px;box-shadow:0 8px 24px rgba(15,23,42,.08);border:1px solid #e2e8f0}
+.btn{background:linear-gradient(135deg,#0ea5e9,#2563eb);border:0;color:#fff;padding:14px 16px;border-radius:14px;width:100%;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(37,99,235,.25)}
+.btn2{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.input{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;margin:7px 0;font-size:15px}
+.row{display:flex;gap:10px}.small{font-size:12px;color:#64748b}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(135deg,#0369a1,#2563eb);color:#fff;border-radius:0 0 22px 22px;box-shadow:0 8px 20px rgba(37,99,235,.25)}
+.lamp{width:20px;height:20px;border-radius:6px;background:#22c55e;border:2px solid #fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.lamp.yellow{background:#eab308}.lamp.red{background:#ef4444}
+.bell{font-size:23px;cursor:pointer;position:relative;background:rgba(255,255,255,.18);width:42px;height:42px;display:grid;place-items:center;border-radius:13px}
+.badge{position:absolute;top:-5px;right:-5px;background:#ef4444;color:#fff;font-size:11px;padding:2px 6px;border-radius:99px;font-weight:800}
+.pkg{flex:1;background:linear-gradient(160deg,#fff,#dbeafe);border:1.5px solid #bfdbfe;border-radius:18px;padding:12px 6px;text-align:center;box-shadow:0 6px 16px rgba(37,99,235,.12)}
+.pkg b{color:#1d4ed8}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;z-index:20}
+.modal>div{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:20px;max-height:88vh;overflow:auto}
+h1{margin:6px 0}h3{margin:4px 0 10px}
+table{width:100%;font-size:13px;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left}
+.hero{margin:14px;padding:20px;border-radius:24px;background:linear-gradient(135deg,#0284c7,#2563eb 55%,#7c3aed);color:#fff;box-shadow:0 12px 28px rgba(37,99,235,.35);text-align:center}
+.logo{width:76px;height:76px;margin:0 auto;background:#fff;border-radius:22px;display:grid;place-items:center;font-size:42px;box-shadow:0 10px 24px rgba(0,0,0,.18);cursor:pointer}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -26,7 +42,7 @@ function notifyMember(memberId,title,body){DB.notifications.unshift({id:Date.now
 function lampColor(m){const d=new Date();const day=d.getDate();if(m.status==='Lunas')return 'green';if(day>m.dueDay)return 'red';if(m.dueDay-day<=2)return 'yellow';return 'green';}
 function lampLabel(m){const c=lampColor(m);return c==='green'?'Aktif / Lunas':c==='yellow'?'2 hari sebelum jatuh tempo':'Lewat jatuh tempo';}
 function render(){const el=document.getElementById('app');
-if(view==='prelogin'){el.innerHTML=`<div style="padding:20px;text-align:center"><div onclick="adminEntry()" style="font-size:48px;cursor:pointer">📶</div><h1>CitraPayNet</h1><p class="small">Internet Cepat, Bayar Mudah</p><div class="row">${DB.packages.map(p=>`<div class="pkg"><b>${p.name}</b><br>${rp(p.price)}<br><span class="small">${p.desc}</span></div>`).join('')}</div><div class="card"><h3>Login Member</h3><input class="input" id="hp" placeholder="No HP (contoh 082111779797)"><input class="input" id="pw" type="password" placeholder="Sandi"><button class="btn" onclick="loginMember()">Masuk Member</button><p class="small" style="cursor:pointer" onclick="forgot()">Lupa Sandi? Minta reset ke Admin</p><p class="small">Belum terdaftar? Masukkan No HP baru, lalu daftar.</p></div></div>`;return;}
+if(view==='prelogin'){el.innerHTML=`<div style="padding:6px 0 20px"><div class="hero"><div class="logo" onclick="adminEntry()">🌐</div><h1>CitraPayNet</h1><p style="margin:0;opacity:.92">Internet Cepat, Bayar Mudah</p><p style="font-size:12px;opacity:.85">WiFi Rumahan • Tagihan • Pengaduan • Notifikasi</p></div><div style="padding:0 14px"><div class="row">${DB.packages.map(p=>`<div class="pkg"><b>${p.name}</b><br>${rp(p.price)}<br><span class="small">${p.desc}</span></div>`).join('')}</div><div class="card"><h3>Login Member</h3><input class="input" id="hp" placeholder="No HP (contoh 082111779797)"><input class="input" id="pw" type="password" placeholder="Sandi"><button class="btn" onclick="loginMember()">Masuk Member</button><p class="small" style="cursor:pointer" onclick="forgot()">Lupa Sandi? Minta reset ke Admin</p><p class="small">Belum terdaftar? Masukkan No HP baru, lalu daftar.</p></div></div></div>`;return;}
 if(role==='member'){const m=cur;const notifs=DB.notifications.filter(n=>n.kind==='member'&&(n.memberId===m.id||!n.memberId));const unread=notifs.filter(n=>!n.read).length;const c=lampColor(m);
 el.innerHTML=`<div class="top"><b>👋 Halo, ${m.name}</b><div style="display:flex;gap:12px;align-items:center"><div class="lamp ${c===''?'':c}" title="${lampLabel(m)}"></div><div class="bell" onclick="openBell()">🔔${unread?`<span class="badge">${unread}</span>`:''}</div></div></div><div class="card"><p class="small">ID Member</p><b>${m.customId||'Menunggu ID Member dari Admin'}</b><p>Paket: ${m.pkg} Mbps • Jatuh tempo tiap tanggal ${m.dueDay}<br>Status: ${m.status} • Masa aktif sampai ${m.paidUntil||'-'}</p><p class="small">Lampu: ${lampLabel(m)}</p><button class="btn" onclick="showPay()"> ${daysToDue(m)>10?'Bayar Lagi':'Bayar Sekarang'}</button></div>
 <div class="card"><h3>Profil (bisa edit Nama, No Telepon, Alamat)</h3><input class="input" id="eName" value="${m.name}"><input class="input" id="ePhone" value="${m.phone}"><input class="input" id="eAddr" value="${m.address}"><button class="btn btn2" onclick="saveProfile()">Simpan Profil</button></div>
